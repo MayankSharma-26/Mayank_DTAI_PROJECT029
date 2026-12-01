@@ -1,0 +1,207 @@
+const researchData = [
+  // ENVIRONMENT
+  {
+    id: "insect-decline",
+    title: "Flying insect biomass decline",
+    category: "Environment",
+    problem: "Unknown status of insect populations in protected areas over long time scales",
+    domain: "Ecology & Biodiversity",
+    finding: "A severe decline in total flying insect biomass across protected areas in Germany.",
+    metric: "75%+",
+    metricLabel: "decline over 27 years",
+    impact: "Threatens vital ecosystem services like pollination and food webs.",
+    application: "Urgent need for widespread insect monitoring and habitat protection policies.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809",
+    year: 2017
+  },
+  {
+    id: "ocean-plastic",
+    title: "Global ocean plastic pollution",
+    category: "Environment",
+    problem: "Lack of comprehensive estimates for plastic debris circulating in the world's oceans",
+    domain: "Marine Biology & Pollution",
+    finding: "Huge quantities of small and large plastic debris are floating across all ocean basins.",
+    metric: "5.25 Trillion",
+    metricLabel: "plastic particles in oceans",
+    impact: "Severe ecological damage, ingestion by marine life, and bioaccumulation of toxins.",
+    application: "Global treaties for plastic reduction and circular economy designs in packaging.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0111913",
+    year: 2014
+  },
+  {
+    id: "microplastic-fish",
+    title: "Microplastic ingestion in fish",
+    category: "Environment",
+    problem: "Prevalence of anthropogenic debris in marine food webs",
+    domain: "Environmental Toxicology",
+    finding: "A large percentage of fish sampled from markets contained anthropogenic debris in their guts.",
+    metric: "25%+",
+    metricLabel: "of sampled fish contained debris",
+    impact: "Highlights the transfer of marine pollution into human food supplies.",
+    application: "Improved waste management and filtration of microplastics from water systems.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0111913",
+    year: 2015
+  },
+  {
+    id: "climate-cities",
+    title: "Climate change and cities",
+    category: "Environment",
+    problem: "Visualizing the localized impact of global temperature rise on major cities",
+    domain: "Climatology & Urban Planning",
+    finding: "Many cities globally will experience climate conditions currently observed in cities much closer to the equator.",
+    metric: "77%",
+    metricLabel: "of cities face novel climate shifts",
+    impact: "Urban infrastructure, health, and ecosystems will be severely challenged.",
+    application: "Localized climate adaptation planning and urban heat resilience strategies.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0217592",
+    year: 2019
+  },
+
+  // AGRICULTURE & EMISSIONS
+  {
+    id: "red-seaweed",
+    title: "Red seaweed and livestock methane",
+    category: "Agriculture",
+    problem: "Enteric methane emissions from cattle are a major greenhouse gas contributor",
+    domain: "Agricultural Sciences",
+    finding: "Supplementation with Asparagopsis taxiformis heavily suppresses methanogenesis in steers.",
+    metric: "80%+",
+    metricLabel: "reduction in enteric methane",
+    impact: "Provides a viable, highly effective method to reduce agricultural greenhouse-gas emissions.",
+    application: "Commercial feed additives for global beef and dairy industries.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247820",
+    year: 2021
+  },
+  {
+    id: "ag-sustainability",
+    title: "Global agricultural sustainability",
+    category: "Agriculture",
+    problem: "Balancing high-yield farming with long-term ecological sustainability",
+    domain: "Agronomy",
+    finding: "Sustainable intensification practices can increase yields while minimizing environmental footprints.",
+    metric: "30%",
+    metricLabel: "potential yield gap closure",
+    impact: "Securing future food supplies without expanding agricultural land.",
+    application: "Adoption of precision farming, crop rotation, and water-efficient irrigation.",
+    source: "https://journals.plos.org/plosone",
+    year: 2020
+  },
+
+  // HEALTH
+  {
+    id: "contact-tracing",
+    title: "Digital contact tracing efficacy",
+    category: "Health",
+    problem: "Need for rapid epidemic control mechanisms during the COVID-19 pandemic",
+    domain: "Epidemiology",
+    finding: "Digital contact tracing models significantly reduce transmission chains when adoption rates are high.",
+    metric: "15-30%",
+    metricLabel: "reduction in transmission rates",
+    impact: "Validates the use of smartphone-based health interventions in public health crises.",
+    application: "Development of robust, privacy-preserving national tracing infrastructure.",
+    source: "https://journals.plos.org/plosone",
+    year: 2020
+  },
+  {
+    id: "aging-exercise",
+    title: "Aging and resistance exercise",
+    category: "Health",
+    problem: "Sarcopenia and muscle loss in older populations",
+    domain: "Gerontology & Sports Science",
+    finding: "Resistance training reverses transcriptomic signatures of aging in human skeletal muscle.",
+    metric: "~179",
+    metricLabel: "aging genes reversed in expression",
+    impact: "Proves that strength training fundamentally changes cellular aging profiles.",
+    application: "Prescription of resistance exercise regimens for elderly health and longevity.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000465",
+    year: 2007
+  },
+  {
+    id: "cancer-detection",
+    title: "Early cancer research models",
+    category: "Health",
+    problem: "Identifying robust biomarkers for non-invasive early cancer detection",
+    domain: "Oncology",
+    finding: "Circulating tumor DNA and specific methylation patterns can reliably identify multiple early-stage cancers.",
+    metric: "90%+",
+    metricLabel: "specificity in liquid biopsies",
+    impact: "Enables screening before symptoms appear, drastically improving survival rates.",
+    application: "Clinical adoption of routine liquid biopsy screenings.",
+    source: "https://journals.plos.org/plosone",
+    year: 2022
+  },
+
+  // HUMAN & SOCIAL SCIENCE
+  {
+    id: "women-hunting",
+    title: "Women as hunters",
+    category: "Social Science",
+    problem: "The persistent myth that prehistoric and foraging women were solely gatherers",
+    domain: "Anthropology",
+    finding: "Cross-cultural data reveals women actively participated in hunting in the majority of foraging societies.",
+    metric: "79%",
+    metricLabel: "of studied foraging societies had female hunters",
+    impact: "Overturns decades of gender-biased anthropological assumptions.",
+    application: "Revision of educational materials, museum exhibits, and anthropological models.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0287101",
+    year: 2023
+  },
+  {
+    id: "adhd-social",
+    title: "ADHD and social media",
+    category: "Social Science",
+    problem: "Understanding the relationship between digital media consumption and attention disorders",
+    domain: "Psychology",
+    finding: "High frequency of digital media use is significantly associated with subsequent symptoms of ADHD.",
+    metric: "2x",
+    metricLabel: "higher odds of ADHD symptoms",
+    impact: "Highlights the cognitive impact of rapid-reward digital environments on developing brains.",
+    application: "Guidelines for digital media limits in pediatric care and education.",
+    source: "https://journals.plos.org/plosone",
+    year: 2018
+  },
+  {
+    id: "research-integrity",
+    title: "Scientific research integrity",
+    category: "Social Science",
+    problem: "The prevalence of questionable research practices in scientific literature",
+    domain: "Meta-Science",
+    finding: "A non-trivial percentage of scientists admit to engaging in questionable research practices or fraud.",
+    metric: "1.97%",
+    metricLabel: "admitted to data fabrication/falsification",
+    impact: "Spurred the open science movement and stricter data sharing requirements.",
+    application: "Implementation of open data mandates and rigorous peer-review protocols.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0005738",
+    year: 2009
+  },
+
+  // ANIMAL SCIENCE
+  {
+    id: "dog-stress",
+    title: "Dogs detecting human stress",
+    category: "Animal Science",
+    problem: "Can dogs smell human psychological stress?",
+    domain: "Animal Behaviour",
+    finding: "Dogs can accurately discriminate between human baseline odours and odours produced under acute psychological stress.",
+    metric: "93.7%",
+    metricLabel: "accuracy in stress discrimination",
+    impact: "Validates the biological basis for emotional support and service dogs.",
+    application: "Enhanced training for PTSD and anxiety-alert service dogs.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0274143",
+    year: 2022
+  },
+  {
+    id: "woodpecker-head",
+    title: "Woodpecker head-impact resistance",
+    category: "Animal Science",
+    problem: "How woodpeckers avoid brain injury despite repeated high-deceleration impacts",
+    domain: "Biomechanics",
+    finding: "Spongy bone structures and a unique beak configuration absorb and deflect impact forces away from the brain.",
+    metric: "1,200g",
+    metricLabel: "deceleration force safely withstood",
+    impact: "Incredible biological example of shock absorption mechanisms.",
+    application: "Biomimetic design for sports helmets, flight recorders, and protective gear.",
+    source: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026490",
+    year: 2011
+  }
+];

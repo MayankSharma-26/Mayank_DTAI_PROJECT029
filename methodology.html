@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology · TRACE</title>
+  <meta name="description" content="Explore personal carbon estimates, lifestyle scenarios, and practical climate actions with TRACE.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="eco-effects.js" defer></script>
+<link rel="icon" href="trace.svg"><link rel="stylesheet" href="trace.css"></head>
+
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site"><div class="wrap nav"><a href="index.html" class="brand" aria-label="TRACE home"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><nav class="navlinks" id="navMenu" aria-label="Main navigation"><a href="index.html" >Overview</a><a href="calculator.html" >Calculator</a><a href="impact-dashboard.html" >My impact</a><a href="research.html" >Research</a><a href="actions.html" >Actions</a></nav><div class="nav-tools"><button class="theme-control" id="modeToggle" aria-label="Change color theme"><span id="modeDot">☾</span></button><a class="account-link" id="accountLink" href="auth.html">Sign in</a><button class="mobile-toggle" id="mobileToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Navigation menu">☰</button></div></div></header>
+
+  <!-- ═══ Methodology Hero ═══ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal chapter-head"><svg class="chapter-art" aria-hidden="true" viewBox="0 0 96 96"><use href="#art-energy"/></svg>
+        <div class="eyebrow">Methodology</div>
+        <h1 class="section-title" style="font-size: clamp(32px, 5vw, 44px);">Inside the estimate</h1>
+        <p>TRACE combines four rule-based estimates. These assumptions explain how your inputs affect the result.</p>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <div class="tag">Home Energy</div>
+          <h3>Grid emission factors</h3>
+          <p>The project annualizes your monthly bill, divides it by household size, and applies a fixed coefficient of 0.00045 and a seasonal multiplier. The same coefficient applies across currencies, which limits comparisons across countries.</p>
+        </div>
+        <div class="method-card">
+          <div class="tag">Car Travel</div>
+          <h3>Per-km vehicle factors</h3>
+          <p>Weekly distance is multiplied by 52 weeks, 0.19 kg CO₂e per kilometre, and the selected seasonal adjustment.
+          </p>
+        </div>
+        <div class="method-card">
+          <div class="tag">Flights</div>
+          <h3>Aviation emission model</h3>
+          <p>The project assigns 0.9 tonnes per flight entered. Route, cabin class, and distance are outside the estimate.</p>
+        </div>
+        <div class="method-card">
+          <div class="tag">Diet</div>
+          <h3>Lifecycle food studies</h3>
+          <p>Category footprints from peer-reviewed lifecycle studies on food production emissions. Ranges from 1.0 t
+            (vegan) to 2.5 t (heavy meat) per year based on dietary pattern analysis.</p>
+        </div>
+        <div class="method-card">
+          <div class="tag">Country Averages</div>
+          <h3>Per-capita baselines</h3>
+          <p>Country selection sets the bill currency and a fixed comparison value stored in the calculator. The comparison is an indicative project reference.</p>
+        </div>
+        <div class="method-card">
+          <div class="tag">Limitations</div>
+          <h3>What we don't capture</h3>
+          <p>This is a screening estimate, not a certified audit. It won't capture every purchase, service, or
+            consumption pattern you use. For a full assessment, consult a certified carbon auditor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" style="max-width: 1160px; margin: 0 auto;">
+
+  <!-- ═══ Design Thinking with AI ═══ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Design Thinking with AI</div>
+        <h2 class="section-title">Designed around real-life climate choices</h2>
+        <p>This prototype uses AI-informed analysis to turn a complex climate problem into one practical next step for each person.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-card"><div class="tag">01 — Empathize</div><h3>Start with everyday barriers</h3><p>People may care about sustainability but often lack time, clarity, or confidence about which change would make a difference. The experience is designed to be quick, supportive, and judgment-free.</p></div>
+        <div class="method-card"><div class="tag">02 — Define</div><h3>Make impact understandable</h3><p>Our challenge: help people understand their estimated carbon impact and identify an action that fits their actual lifestyle—not an idealized one.</p></div>
+        <div class="method-card"><div class="tag">03 — Ideate</div><h3>Turn data into choices</h3><p>Instead of presenting a single number, the tool explores alternatives through category insights, a future comparison, and achievable 30-day actions.</p></div>
+        <div class="method-card"><div class="tag">04 — Prototype</div><h3>Personalize the journey</h3><p>The calculator combines user-selected habits with transparent emission factors, then prioritizes the areas with the largest estimated opportunity for reduction.</p></div>
+        <div class="method-card"><div class="tag">05 — Test & learn</div><h3>Use feedback to improve</h3><p>Users can say whether the plan felt useful or too difficult. In a future version, anonymized feedback would help refine recommendation language and action difficulty.</p></div>
+        <div class="method-card"><div class="tag">AI role</div><h3>Assist, don’t overclaim</h3><p>This prototype uses deterministic, data-driven rules to personalize insights. It is not a certified audit or a replacement for specialist climate advice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" style="max-width: 1160px; margin: 0 auto;">
+
+  <!-- ═══ Data Sources ═══ -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Sources</div>
+        <h2 class="section-title">Climate data resources</h2>
+        <p>Explore the organisations that publish climate data and reporting guidance. TRACE uses the fixed assumptions described above.</p>
+      </div>
+
+      <div class="method">
+        <ul>
+          <li><span class="tag">IPCC</span> Intergovernmental Panel on Climate Change — AR6 emission factors and global
+            warming potentials for greenhouse gases.</li>
+          <li><span class="tag">EPA</span> United States Environmental Protection Agency — emission factors for energy
+            generation, transport, and waste management.</li>
+          <li><span class="tag">DEFRA</span> UK Department for Environment, Food & Rural Affairs — greenhouse gas
+            conversion factors for company reporting (2025 edition).</li>
+        </ul>
+        <ul>
+          <li><span class="tag">GCP</span> Global Carbon Project — per-capita CO₂ emissions by country, updated
+            annually from territorial production data.</li>
+          <li><span class="tag">IEA</span> International Energy Agency — country-level electricity generation mix data
+            for grid emission factor calculation.</li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA Banner ═══ -->
+  <section style="padding-top: 20px; padding-bottom: 100px;">
+    <div class="wrap">
+      <div class="cta-banner reveal">
+        <h2>Inspect the datasets</h2>
+        <p>Browse the project’s collection of climate and environmental studies.</p>
+        <a href="research.html" class="btn btn-primary">View Dataset Analytics →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer><div class="wrap footer-row"><div><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><p>Every choice leaves an impact.</p></div><nav class="footer-links"><a href="calculator.html">Calculator</a><a href="impact-dashboard.html">My impact</a><a href="methodology.html">Methodology</a><a href="research.html">Research</a></nav></div></footer>
+
+  <script>
+    // ── Dark mode ──
+    
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My impact · TRACE</title>
+  <meta name="description" content="Explore personal carbon estimates, lifestyle scenarios, and practical climate actions with TRACE.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="eco-effects.js" defer></script>
+  
+<link rel="icon" href="trace.svg"><link rel="stylesheet" href="trace.css"></head>
+<body>
+  <header class="site"><div class="wrap nav"><a href="index.html" class="brand" aria-label="TRACE home"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><nav class="navlinks" id="navMenu" aria-label="Main navigation"><a href="index.html" >Overview</a><a href="calculator.html" >Calculator</a><a href="impact-dashboard.html" class="active" aria-current="page">My impact</a><a href="research.html" >Research</a><a href="actions.html" >Actions</a></nav><div class="nav-tools"><button class="theme-control" id="modeToggle" aria-label="Change color theme"><span id="modeDot">☾</span></button><a class="account-link" id="accountLink" href="auth.html">Sign in</a><button class="mobile-toggle" id="mobileToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Navigation menu">☰</button></div></div></header>
+  <main class="wrap dashboard"><section class="dash-intro"><span class="field-label">Personal dashboard</span><h1 id="welcomeTitle">My impact</h1><p>Your annual estimate, lifestyle scenarios, and chosen actions.</p></section>
+<section id="emptyState" class="empty-state"><svg class="empty-planet" viewBox="0 0 560 420" aria-hidden="true"><use href="#world"/></svg><h2>Start with your footprint.</h2><p>Answer a few questions about home, travel, and food to build your Carbon Orbit and explore what you could change.</p><a class="btn btn-primary" href="calculator.html">Calculate my footprint</a></section>
+<div id="estimate" hidden><section id="footprint" class="dashboard-split"><div class="summary-block"><span class="field-label" id="region"></span><h2>Your footprint</h2><strong id="annual"></strong><p>tonnes CO₂e per year</p><p id="reference"></p><a href="calculator.html">Update estimate</a></div><article class="dashboard-panel"><h2>Carbon Orbit</h2><p id="leader"></p><div class="orbit-layout"><div id="orbitStage"><div id="carbonRing"><div class="ring-center"><strong id="orbitAmount">Total</strong><small id="orbitLabel">Annual footprint</small></div></div></div><div id="bars" aria-label="Explore categories"></div></div></article></section>
+<section class="dashboard-panel" id="simulator"><span class="field-label">What-if simulator</span><h2>Try a different routine.</h2><p>Adjust your travel, energy use, or diet to compare annual estimates. Your saved estimate stays the starting point for every scenario.</p><div class="scenario-grid"><div id="scenarioInputs"></div><div class="scenario-result"><svg class="sim-art" aria-hidden="true" viewBox="0 0 560 420"><use href="#world"/></svg><div><span>Current</span><strong id="baselineTotal"></strong></div><div><span>Simulated</span><strong id="scenario"></strong></div><small>tonnes CO₂e per year</small><div class="compare-rails" aria-hidden="true"><i id="beforeBar"></i><i id="afterBar"></i></div><p id="scenarioTip"></p><p id="savings" aria-live="polite"></p><button class="btn btn-ghost" id="resetScenario">Reset scenario</button></div></div></section>
+<section class="dashboard-panel" id="actions"><span class="field-label">30-day challenge</span><h2>Your action plan</h2><p>These rule-based suggestions focus on your highest-contributing categories. Choose a change to practise this month.</p><div id="plan"></div><p id="progress" aria-live="polite"></p></section></div></main>
+  <footer><div class="wrap footer-row"><div><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><p>Every choice leaves an impact.</p></div><nav class="footer-links"><a href="calculator.html">Calculator</a><a href="impact-dashboard.html">My impact</a><a href="methodology.html">Methodology</a><a href="research.html">Research</a></nav></div></footer>
+  <script src="dashboard.js"></script>
+</body>
+</html>

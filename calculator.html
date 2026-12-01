@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footprint calculator · TRACE</title>
+  <meta name="description" content="Explore personal carbon estimates, lifestyle scenarios, and practical climate actions with TRACE.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="eco-effects.js" defer></script>
+<link rel="icon" href="trace.svg"><link rel="stylesheet" href="trace.css"></head>
+
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site"><div class="wrap nav"><a href="index.html" class="brand" aria-label="TRACE home"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><nav class="navlinks" id="navMenu" aria-label="Main navigation"><a href="index.html" >Overview</a><a href="calculator.html" class="active" aria-current="page">Calculator</a><a href="impact-dashboard.html" >My impact</a><a href="research.html" >Research</a><a href="actions.html" >Actions</a></nav><div class="nav-tools"><button class="theme-control" id="modeToggle" aria-label="Change color theme"><span id="modeDot">☾</span></button><a class="account-link" id="accountLink" href="auth.html">Sign in</a><button class="mobile-toggle" id="mobileToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Navigation menu">☰</button></div></div></header>
+
+  <!-- ═══ Calculator ═══ -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Footprint calculator</div>
+        <h1 class="section-title">Your footprint journey</h1>
+        <p>Seven questions about everyday life. Your progress is saved on this device.</p>
+      </div>
+
+      <div class="calc reveal">
+        <aside class="quiz-scene" id="quizScene" aria-label="Illustrated answer"><div class="quiz-sky"><span>✦</span><span>✧</span><svg viewBox="0 0 96 96" aria-hidden="true"><use id="quizSubject" href="#art-food"/></svg></div><div id="quizObjects"></div><b id="answerCaption"></b></aside><div class="question-body"><div class="step-head"><span id="stepCount"></span><progress id="stepProgress" max="3" value="1"></progress><h2 id="stepTitle" tabindex="-1"></h2><p id="stepHelp"></p></div><div class="calc-grid">
+          <div class="field">
+            <label>Country <span class="val" id="countryVal">India</span></label>
+            <select id="country">
+              <option value="in">India</option>
+              <option value="us">United States</option>
+              <option value="gb">United Kingdom</option>
+              <option value="de">Germany</option>
+              <option value="au">Australia</option>
+              <option value="br">Brazil</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Household size <span class="val" id="hhVal">2 people</span></label>
+            <input type="range" id="household" min="1" max="6" value="2" step="1">
+          </div>
+
+          <div class="field">
+            <label>Monthly home energy bill <span class="val" id="energyVal">₹4,000</span></label>
+            <input type="range" id="energy" min="500" max="20000" value="4000" step="500">
+          </div>
+
+          <div class="field">
+            <label>Car travel per week <span class="val" id="carVal">80 km</span></label>
+            <input type="range" id="car" min="0" max="800" value="80" step="10">
+          </div>
+
+          <div class="field">
+            <label>Flights per year <span class="val" id="flightVal">1</span></label>
+            <input type="range" id="flights" min="0" max="12" value="1" step="1">
+          </div>
+
+          <div class="field">
+            <label>Diet</label>
+            <div class="pillrow" id="dietPills">
+              <button type="button" class="pill" data-val="meat-heavy">🥩 Meat every day</button>
+              <button type="button" class="pill active" data-val="average">🍽️ Average / mixed</button>
+              <button type="button" class="pill" data-val="veg">🥬 Vegetarian</button>
+              <button type="button" class="pill" data-val="vegan">🌱 Vegan</button>
+            </div>
+          </div>
+
+          <!-- ═══ NEW: Seasonality Weighting Matrix ═══ -->
+          <div class="field field-wide">
+            <label>Seasonality weighting <span class="val" id="seasonVal">Summer</span></label>
+            <div class="pillrow" id="seasonPills">
+              <button type="button" class="pill active" data-val="summer">☀️ Summer</button>
+              <button type="button" class="pill" data-val="monsoon">🌧️ Monsoon</button>
+              <button type="button" class="pill" data-val="winter">❄️ Winter</button>
+              <button type="button" class="pill" data-val="autumn">🍂 Autumn / Spring</button>
+            </div>
+            <div class="season-info" id="seasonInfo">Summer: Higher AC usage increases energy emissions by ~20%</div>
+          </div>
+        </div>
+
+        <details id="questionDetails"><summary>Answer details</summary><p id="questionNote"></p><label id="exactField" hidden><span id="exactLabel"></span><input id="exactInput" type="number" required></label></details><div class="calc-footer">
+          <button class="btn btn-ghost" id="prevStep">Back</button><button class="btn btn-primary" id="nextStep">Continue</button>
+          <button class="btn btn-primary" id="calcBtn">Calculate footprint</button>
+        </div><span id="quizStatus" role="status"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Results ═══ -->
+  <section id="results">
+    <div class="wrap">
+      <hr class="rule" style="margin-bottom:56px;">
+      <div class="section-head">
+        <div class="eyebrow">Your estimate</div>
+        <h2 class="section-title">Your footprint, revealed.</h2>
+        <p>Explore your annual total and its four contributing categories.</p>
+      </div>
+
+      
+
+      <div class="result-top">
+        <div class="stat-card">
+          <div class="num"><span id="totalNum">0</span></div>
+          <div class="unit">tonnes CO₂e per year</div>
+          <div class="cmp" id="cmpText"></div><a href="methodology.html">How TRACE calculates this estimate</a>
+        </div>
+        <div class="stat-card">
+          <h3>Carbon Orbit</h3><div class="orbit-layout"><div id="orbitStage"><div id="carbonRing"><div class="ring-center"><strong id="orbitAmount">Total</strong><small id="orbitLabel">Annual footprint</small></div></div></div><div id="bars" aria-label="Explore categories"></div></div>
+        </div>
+      </div>
+
+      <!-- ═══ Seasonal Impact Note ═══ -->
+      <div id="seasonNote"
+        style="display:none; background: var(--moss-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 32px;">
+        <div
+          style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--clay); text-transform:uppercase; letter-spacing:.06em; margin-bottom: 8px; font-weight:600;">
+          🌡️ Seasonal adjustment</div>
+        <div id="seasonNoteText" style="font-size: 14px; color: var(--ink-soft); line-height: 1.6;"></div>
+      </div>
+
+      <!-- ═══ Personalized Actions ═══ -->
+      <div class="section-head" style="margin-top: 48px;">
+        <div class="eyebrow">Personal action plan</div>
+        <h2 class="section-title">Where to start</h2>
+        <p>These suggestions focus on the largest contributors in your estimate.</p>
+      </div>
+      <div class="actions-grid" id="actionsGrid"></div>
+
+      <a class="btn btn-primary dashboard-cta" href="impact-dashboard.html#simulator">Open my Carbon Orbit and simulator</a><div class="future-mirror" id="futureMirror" aria-live="polite">
+        <div class="mirror-head">
+          <div><div class="eyebrow">04 — Future Mirror</div><h2>Two possible paths, one meaningful choice.</h2></div>
+          <p>These estimates model a practical first step—not perfection.</p>
+        </div>
+        <div class="mirror-grid">
+          <article class="future-card current-path"><span>YOUR CURRENT PATH</span><strong id="currentFootprint">—</strong><small>tonnes CO₂e / year</small><p id="currentPathText">Your result will appear here.</p></article>
+          <div class="future-arrow" aria-hidden="true">→</div>
+          <article class="future-card greener-path"><span>A GREENER PATH</span><strong id="greenerFootprint">—</strong><small>tonnes CO₂e / year</small><p id="greenerPathText">Choose a change that feels possible.</p><div class="savings-chip" id="savingsChip">—</div></article>
+        </div>
+      </div>
+
+      <section class="challenge-box" id="challengeBox">
+        <div class="challenge-intro"><div class="challenge-sprout">🌱</div><div><div class="eyebrow">30-day eco challenge</div><h2>Make progress feel doable.</h2><p>Pick the one action you feel ready to try. Your choice stays on this device.</p></div></div>
+        <div class="challenge-list" id="challengeList"></div>
+        <p class="challenge-progress" id="challengeProgress">Choose one small action to begin.</p>
+      </section>
+
+      <div class="feedback-box">
+        <div><strong>Was this plan useful?</strong><span>Your feedback helps us design clearer, more realistic recommendations.</span></div>
+        <div class="feedback-actions" id="feedbackActions"><button type="button" data-feedback="easy">Easy to try</button><button type="button" data-feedback="useful">Useful</button><button type="button" data-feedback="hard">Too difficult</button></div>
+        <p id="feedbackMessage" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer><div class="wrap footer-row"><div><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><p>Every choice leaves an impact.</p></div><nav class="footer-links"><a href="calculator.html">Calculator</a><a href="impact-dashboard.html">My impact</a><a href="methodology.html">Methodology</a><a href="research.html">Research</a></nav></div></footer>
+
+  <script>
+    // ── Dark mode ──
+    
+
+    // ── Calculator logic ──
+    const countrySel = document.getElementById('country');
+    const countryVal = document.getElementById('countryVal');
+    const currency = { in: '₹', us: '$', gb: '£', de: '€', au: 'A$', br: 'R$', other: '$' };
+    const energyEl = document.getElementById('energy');
+    const energyVal = document.getElementById('energyVal');
+    const countryNames = { in: 'India', us: 'United States', gb: 'United Kingdom', de: 'Germany', au: 'Australia', br: 'Brazil', other: 'Other' };
+    const countryAvg = { in: 1.9, us: 14.9, gb: 5.5, de: 8.1, au: 15.2, br: 2.3, other: 4.7 };
+
+    function refreshEnergyLabel() {
+      energyVal.textContent = currency[countrySel.value] + Number(energyEl.value).toLocaleString();
+    }
+    countrySel.addEventListener('change', () => { countryVal.textContent = countryNames[countrySel.value]; refreshEnergyLabel(); });
+    energyEl.addEventListener('input', refreshEnergyLabel);
+    refreshEnergyLabel();
+
+    const household = document.getElementById('household');
+    const hhVal = document.getElementById('hhVal');
+    household.addEventListener('input', () => hhVal.textContent = household.value + (household.value == 1 ? ' person' : ' people'));
+
+    const car = document.getElementById('car');
+    const carVal = document.getElementById('carVal');
+    car.addEventListener('input', () => carVal.textContent = car.value + ' km');
+
+    const flights = document.getElementById('flights');
+    const flightVal = document.getElementById('flightVal');
+    flights.addEventListener('input', () => flightVal.textContent = flights.value);
+
+    // ── Diet selector ──
+    let diet = 'average';
+    document.querySelectorAll('#dietPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#dietPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        diet = p.dataset.val;
+      });
+    });
+
+    // ── Season selector ──
+    let season = 'summer';
+    const seasonNames = { summer: 'Summer', monsoon: 'Monsoon', winter: 'Winter', autumn: 'Autumn / Spring' };
+    const seasonInfo = {
+      summer: 'Summer: Higher AC/cooling usage increases energy emissions by ~20%',
+      monsoon: 'Monsoon: Moderate energy use, but transport emissions may rise due to longer commutes',
+      winter: 'Winter: Heating demand spikes energy use by ~30%, especially in colder regions',
+      autumn: 'Autumn/Spring: Mild weather means baseline energy consumption — no seasonal adjustment'
+    };
+    // Season multipliers for home energy (AC in summer, heating in winter)
+    const seasonMultiplier = { summer: 1.20, monsoon: 1.05, winter: 1.30, autumn: 1.0 };
+    // Season affects car emissions too (winter = cold starts, monsoon = slower traffic)
+    const seasonCarMultiplier = { summer: 1.0, monsoon: 1.10, winter: 1.08, autumn: 1.0 };
+
+    const seasonValEl = document.getElementById('seasonVal');
+    const seasonInfoEl = document.getElementById('seasonInfo');
+
+    document.querySelectorAll('#seasonPills .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#seasonPills .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        season = p.dataset.val;
+        seasonValEl.textContent = seasonNames[season];
+        seasonInfoEl.textContent = seasonInfo[season];
+      });
+    });
+
+    const dietFactor = { 'meat-heavy': 2.5, average: 1.9, veg: 1.3, vegan: 1.0 };
+
+    // ── Calculate ──
+    document.getElementById('calcBtn').addEventListener('click', () => {
+      const hh = Number(household.value);
+      const energyMonthly = Number(energyEl.value);
+      const carKmWeek = Number(car.value);
+      const flightCount = Number(flights.value);
+
+      // Apply seasonal multipliers
+      const homeT = (energyMonthly * 12 / hh) * 0.00045 * seasonMultiplier[season];
+      const carT = carKmWeek * 52 * 0.00019 * seasonCarMultiplier[season];
+      const flightT = flightCount * 0.9;
+      const dietT = dietFactor[diet];
+      const totalT = Math.max(0.3, homeT + carT + flightT + dietT);
+
+      const parts = [
+        { label: 'Home', val: homeT },
+        { label: 'Car', val: carT },
+        { label: 'Flights', val: flightT },
+        { label: 'Diet', val: dietT },
+      ];
+
+      document.getElementById('totalNum').textContent = totalT.toFixed(1);
+
+      const avg = countryAvg[countrySel.value];
+      const cmpEl = document.getElementById('cmpText');
+      const diffPct = Math.round(((totalT - avg) / avg) * 100);
+      if (diffPct > 5) {
+        cmpEl.innerHTML = `That's <b style="color:var(--rust)">${diffPct}% above</b> the ${countryNames[countrySel.value]} model reference of ${avg} t CO₂e.`;
+      } else if (diffPct < -5) {
+        cmpEl.innerHTML = `That's <b style="color:var(--clay)">${Math.abs(diffPct)}% below</b> the ${countryNames[countrySel.value]} model reference of ${avg} t CO₂e.`;
+      } else {
+        cmpEl.innerHTML = `That's close to the ${countryNames[countrySel.value]} model reference of ${avg} t CO₂e.`;
+      }
+
+      renderCarbonOrbit([...parts].sort((a,b)=>b.val-a.val));
+
+      // Seasonal note
+      const seasonNote = document.getElementById('seasonNote');
+      const seasonNoteText = document.getElementById('seasonNoteText');
+      if (season !== 'autumn') {
+        seasonNote.style.display = 'block';
+        const adjPct = Math.round((seasonMultiplier[season] - 1) * 100);
+        seasonNoteText.innerHTML = `<strong>${seasonNames[season]} adjustment applied:</strong> Your home energy estimate was adjusted by +${adjPct}% to account for ${season === 'summer' ? 'cooling/AC demand' : season === 'winter' ? 'heating demand' : 'weather-related transport impacts'} during ${seasonNames[season].toLowerCase()}. In ${seasonNames.autumn.toLowerCase()}, your baseline would be approximately <strong>${(homeT / seasonMultiplier[season] + carT / seasonCarMultiplier[season] + flightT + dietT).toFixed(1)} t CO₂e</strong>.`;
+      } else {
+        seasonNote.style.display = 'none';
+      }
+
+      // Personalized actions
+      const actionLib = {
+        Home: { title: 'Cut home energy load', text: 'Switch to LED lighting, seal drafts, and shift to a renewable energy tariff. In ' + seasonNames[season].toLowerCase() + ', optimising your ' + (season === 'summer' ? 'cooling' : season === 'winter' ? 'heating' : 'energy') + ' is especially impactful.', impact: (homeT * 0.35).toFixed(1) },
+        Car: { title: 'Reduce solo car trips', text: 'Combine errands, carpool twice a week, or swap short trips under 3km for cycling or walking.', impact: (carT * 0.4).toFixed(1) },
+        Flights: { title: 'Fly less, stay longer', text: 'Combine trips, choose direct routes, and consider rail for journeys under 700km.', impact: (flightT * 0.5).toFixed(1) },
+        Diet: { title: 'Shift a few meals a week', text: 'Swapping 3–4 meat meals a week for plant-based options is one of the highest-leverage single changes.', impact: (dietT * 0.25).toFixed(1) },
+      };
+      const ranked = parts.sort((a, b) => b.val - a.val).slice(0, 3);
+      const grid = document.getElementById('actionsGrid');
+      grid.innerHTML = '';
+      ranked.forEach((p, i) => {
+        const a = actionLib[p.label];
+        const card = document.createElement('div');
+        card.className = 'action-card';
+        card.innerHTML = `<div class="action-num">${p.label} · ${p.label === "Flights" ? "Planning ahead" : "Everyday change"}</div><h3>${a.title}</h3><p>${a.text}</p><div class="action-impact">~${a.impact} t CO₂e / yr potential</div>`;
+        grid.appendChild(card);
+      });
+
+      // Carbon Future Mirror: an achievable pathway based on the highest-impact inputs.
+      const savings = ranked.reduce((sum, p) => sum + Number(actionLib[p.label].impact), 0);
+      const futureT = Math.max(0.3, totalT - savings);
+      const account = JSON.parse(localStorage.getItem('cf-session') || 'null');
+      const impactKey = 'cf-impact-' + (account?.email || 'guest');
+      const impactRecord = {
+        total: Number(totalT.toFixed(1)), future: Number(futureT.toFixed(1)), savings: Number(savings.toFixed(1)),
+        baseline: avg, carKmWeek, flightCount, diet, country: countryNames[countrySel.value], parts, actions: ranked.map(p => ({ label: p.label, title: actionLib[p.label].title, impact: Number(actionLib[p.label].impact) })),
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(impactKey, JSON.stringify(impactRecord));
+      document.getElementById('challengeProgress').textContent = 'Choose one small action to begin.';
+      const topDriver = ranked[0];
+      document.getElementById('currentFootprint').textContent = totalT.toFixed(1);
+      document.getElementById('greenerFootprint').textContent = futureT.toFixed(1);
+      document.getElementById('currentPathText').textContent = `${topDriver.label} is currently your largest impact area.`;
+      document.getElementById('greenerPathText').textContent = `A few realistic changes could lower your estimated footprint.`;
+      document.getElementById('savingsChip').textContent = `Potential reduction: ${savings.toFixed(1)} t CO₂e / year`;
+
+      const challengeList = document.getElementById('challengeList');
+      challengeList.innerHTML = '';
+      ranked.forEach((p, index) => {
+        const a = actionLib[p.label];
+        const item = document.createElement('label');
+        item.className = 'challenge-item';
+        item.innerHTML = `<input type="checkbox" data-action="${p.label}"><span class="challenge-check">✓</span><span><b>Week ${index + 1}: ${a.title}</b><small>${a.text}</small></span>`;
+        challengeList.appendChild(item);
+      });
+      const challengeChecks = challengeList.querySelectorAll('input');
+      const savedChallenge = JSON.parse(localStorage.getItem(impactKey + '-challenge') || '[]');
+      challengeChecks.forEach(check => {
+        check.checked = savedChallenge.includes(check.dataset.action);
+        check.addEventListener('change', () => {
+          const selected = [...challengeChecks].filter(input => input.checked).map(input => input.dataset.action);
+          localStorage.setItem(impactKey + '-challenge', JSON.stringify(selected));
+          document.getElementById('challengeProgress').textContent = selected.length ? `${selected.length} action${selected.length > 1 ? 's' : ''} chosen — every small step counts.` : 'Choose one small action to begin.';
+        });
+      });
+      const savedCount = [...challengeChecks].filter(input => input.checked).length;
+      if (savedCount) document.getElementById('challengeProgress').textContent = `${savedCount} action${savedCount > 1 ? 's' : ''} chosen — every small step counts.`;
+
+      document.getElementById('results').classList.add('show');
+      document.getElementById('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    });
+
+    document.querySelectorAll('#feedbackActions button').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('#feedbackActions button').forEach(item => item.classList.toggle('selected', item === button));
+      localStorage.setItem('cf-feedback', button.dataset.feedback);
+      document.getElementById('feedbackMessage').textContent = button.dataset.feedback === 'hard' ? 'Thank you. Designing for real life means making the next step easier.' : 'Thank you—your feedback has been saved on this device.';
+    }));
+  </script>
+
+<script src="dashboard.js"></script><script src="calculator-steps.js"></script></body>
+
+</html>

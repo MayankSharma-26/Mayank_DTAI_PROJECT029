@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your account · TRACE</title>
+  <meta name="description" content="Explore personal carbon estimates, lifestyle scenarios, and practical climate actions with TRACE.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Auth page exclusive styles ── */
+    .auth-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .auth-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orbFloat 8s ease-in-out infinite;
+      opacity: 0.35;
+    }
+
+    .auth-orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(58,125,68,0.4), rgba(91,166,107,0.1));
+      top: -120px;
+      right: -80px;
+      animation-delay: 0s;
+    }
+
+    .auth-orb-2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(139,195,74,0.3), rgba(58,125,68,0.05));
+      bottom: -80px;
+      left: -60px;
+      animation-delay: -3s;
+    }
+
+    .auth-orb-3 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(91,166,107,0.25), transparent);
+      top: 40%;
+      left: 15%;
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      33% { transform: translateY(-20px) scale(1.04); }
+      66% { transform: translateY(12px) scale(0.97); }
+    }
+
+    .auth-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(58,125,68,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58,125,68,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .auth-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: 14px;
+      color: var(--clay);
+      opacity: 0.2;
+      animation: particleDrift linear infinite;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.25; }
+      90% { opacity: 0.25; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .auth-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 60px;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .auth-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 960px;
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.12), 0 0 0 1px var(--line);
+      animation: authReveal .7s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    @keyframes authReveal {
+      from { opacity: 0; transform: translateY(32px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .auth-visual {
+      background: var(--gradient);
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .auth-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0,0,0,0.1) 0%, transparent 50%);
+    }
+
+    .auth-visual-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-visual-headline {
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-visual-headline h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-visual-headline p {
+      color: rgba(255,255,255,0.82);
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin: 0 0 26px;
+    }
+
+    .auth-visual-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background .2s;
+    }
+
+    .auth-badge:hover { background: rgba(255,255,255,0.22); }
+
+    .auth-badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex: none;
+    }
+
+    .auth-visual-svg {
+      position: absolute;
+      bottom: 40px;
+      right: -20px;
+      opacity: 0.12;
+      animation: authSvgSpin 20s linear infinite;
+    }
+
+    @keyframes authSvgSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .auth-form-panel {
+      background: var(--card);
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--paper-2);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 32px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: none;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .auth-tab:hover:not(.active) { color: var(--ink); }
+
+    .auth-form {
+      display: none;
+      flex-direction: column;
+      gap: 17px;
+      animation: formSlide .3s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    .auth-form.active { display: flex; }
+
+    @keyframes formSlide {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .auth-form-title {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin: 0 0 2px;
+    }
+
+    .auth-form-sub {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .form-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      pointer-events: none;
+      transition: color .2s;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px var(--clay-soft);
+    }
+
+    .form-input::placeholder {
+      color: var(--ink-soft);
+      opacity: 0.6;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      font-size: 16px;
+      transition: color .2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-toggle:hover { color: var(--clay); }
+
+    .form-forgot {
+      font-size: 12px;
+      color: var(--clay);
+      text-decoration: none;
+      align-self: flex-end;
+      margin-top: -6px;
+      font-weight: 500;
+      transition: opacity .2s;
+    }
+
+    .form-forgot:hover { opacity: 0.7; }
+
+    .auth-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #3A7D44, #5BA66B, #8BC34A);
+      background-size: 200% 200%;
+      animation: gradShift 4s ease infinite;
+      border: none;
+      border-radius: var(--radius);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 4px 16px rgba(58,125,68,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .auth-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(58,125,68,0.4);
+    }
+
+    .auth-submit:active { transform: translateY(0) scale(0.98); }
+
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .auth-submit.loading .btn-spinner { display: block; }
+    .auth-submit.loading .btn-text { display: none; }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .social-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all .2s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      border-color: var(--clay);
+      background: var(--clay-soft);
+      color: var(--clay);
+    }
+
+    .auth-msg {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-msg.error {
+      background: rgba(180,40,40,0.08);
+      border: 1px solid rgba(180,40,40,0.2);
+      color: #b42828;
+      display: flex;
+    }
+
+    .auth-msg.success {
+      background: var(--clay-soft);
+      border: 1px solid rgba(58,125,68,0.2);
+      color: var(--clay);
+      display: flex;
+    }
+
+    .auth-terms {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .auth-terms a { color: var(--clay); text-decoration: none; }
+    .auth-terms a:hover { text-decoration: underline; }
+
+    @media (max-width: 720px) {
+      .auth-split { grid-template-columns: 1fr; max-width: 440px; }
+      .auth-visual { min-height: auto; padding: 36px 32px; }
+      .auth-visual-headline h2 { font-size: 22px; }
+      .auth-visual-svg { display: none; }
+      .auth-form-panel { padding: 36px 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .auth-form-panel, .auth-visual { padding: 28px 24px; }
+      .auth-main { padding: 100px 16px 40px; }
+    }
+  </style>
+<link rel="icon" href="trace.svg"><link rel="stylesheet" href="trace.css"><script defer src="eco-effects.js"></script></head>
+
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site"><div class="wrap nav"><a href="index.html" class="brand" aria-label="TRACE home"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><nav class="navlinks" id="navMenu" aria-label="Main navigation"><a href="index.html" >Overview</a><a href="calculator.html" >Calculator</a><a href="impact-dashboard.html" >My impact</a><a href="research.html" >Research</a><a href="actions.html" >Actions</a></nav><div class="nav-tools"><button class="theme-control" id="modeToggle" aria-label="Change color theme"><span id="modeDot">☾</span></button><a class="account-link" id="accountLink" href="auth.html">Sign in</a><button class="mobile-toggle" id="mobileToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Navigation menu">☰</button></div></div></header>
+
+  <!-- Animated BG -->
+  <div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+    <div class="auth-orb auth-orb-3"></div>
+  </div>
+  <div class="auth-grid"></div>
+
+  <!-- Floating particles -->
+  <span class="auth-particle" style="left:8%;animation-duration:18s;animation-delay:0s;">✦</span>
+  <span class="auth-particle" style="left:22%;animation-duration:22s;animation-delay:-5s;">●</span>
+  <span class="auth-particle" style="left:78%;animation-duration:16s;animation-delay:-8s;">✦</span>
+  <span class="auth-particle" style="left:91%;animation-duration:20s;animation-delay:-3s;">◆</span>
+  <span class="auth-particle" style="left:55%;animation-duration:25s;animation-delay:-12s;">●</span>
+
+  <!-- ═══ Auth Main ═══ -->
+  <main class="auth-main">
+    <div class="auth-split">
+
+      <!-- Left visual panel -->
+      <div class="auth-visual">
+        <a href="index.html" class="auth-visual-brand">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" opacity="0.5" />
+            <circle cx="14" cy="14" r="7.5" stroke="rgba(255,255,255,0.8)" stroke-width="1.2" opacity="0.8" />
+            <circle cx="14" cy="14" r="3" fill="rgba(255,255,255,0.95)" />
+          </svg>
+          TRACE
+        </a>
+
+        <div class="auth-visual-headline">
+          <h2>Track your impact.<br><em>Shape your future.</em></h2>
+          <p>Keep your estimate and chosen actions together in a profile on this device.</p>
+
+          </div>
+        <!-- Decorative spinning SVG -->
+        <svg class="chapter-art" aria-hidden="true" viewBox="0 0 560 420"><use href="#world"/></svg>
+      </div>
+
+      <!-- Right form panel -->
+      <div class="auth-form-panel">
+
+        <!-- Tabs -->
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="tab-signin" role="tab" onclick="switchTab('signin')">Sign In</button>
+          <button class="auth-tab" id="tab-signup" role="tab" onclick="switchTab('signup')">Create Account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <div class="auth-form active" id="form-signin">
+          <div>
+            <h1 class="auth-form-title">Welcome back</h1>
+            <p class="auth-form-sub">Sign in to access your carbon data</p>
+          </div>
+
+          <div id="signin-msg" class="auth-msg" role="status"></div>
+
+          <div class="form-group">
+            <label for="signin-email">Email address</label>
+            <div class="form-input-wrap">
+              <span class="form-input-icon">✉</span>
+              <input class="form-input" type="email" id="signin-email" placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signin-pass">Password</label>
+            <div class="form-input-wrap">
+              <span class="form-input-icon">🔒</span>
+              <input class="form-input" type="password" id="signin-pass" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="pass-toggle" id="toggle-signin-pass" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          
+
+          <button class="auth-submit" id="signin-btn">
+            <span class="btn-text">Sign In →</span>
+            <span class="btn-spinner"></span>
+          </button>
+
+          <div class="auth-divider">or explore a local demo</div>
+
+          <div class="social-btns">
+            <button class="social-btn" id="google-signin">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Google
+            </button>
+            <button class="social-btn" id="github-signin">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </button>
+          </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="auth-form" id="form-signup">
+          <div>
+            <h1 class="auth-form-title">Join the movement</h1>
+            <p class="auth-form-sub">Save your latest estimate in this browser.</p>
+          </div>
+
+          <div id="signup-msg" class="auth-msg" role="status"></div>
+
+          <div class="form-group">
+            <label for="signup-name">Full name</label>
+            <div class="form-input-wrap">
+              <span class="form-input-icon">👤</span>
+              <input class="form-input" type="text" id="signup-name" placeholder="Alex Johnson" autocomplete="name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email address</label>
+            <div class="form-input-wrap">
+              <span class="form-input-icon">✉</span>
+              <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-pass">Password</label>
+            <div class="form-input-wrap">
+              <span class="form-input-icon">🔒</span>
+              <input class="form-input" type="password" id="signup-pass" placeholder="Minimum 8 characters" autocomplete="new-password">
+              <button type="button" class="pass-toggle" id="toggle-signup-pass" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="auth-submit" id="signup-btn">
+            <span class="btn-text">Create Account →</span>
+            <span class="btn-spinner"></span>
+          </button>
+
+          <div class="auth-divider">or explore a local demo</div>
+
+          <div class="social-btns">
+            <button class="social-btn" id="google-signup">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              Google
+            </button>
+            <button class="social-btn" id="github-signup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </button>
+          </div>
+
+          <p class="auth-terms">This demo profile and its footprint data are stored in this browser.</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ── Dark mode ──
+    // ── Redirect if already logged in ──
+    if (localStorage.getItem('cf-session') && !new URLSearchParams(location.search).get('switch')) {
+      window.location.href = 'index.html';
+    }
+
+    // ── Tab switching ──
+    function switchTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      const form = document.getElementById('form-' + tab);
+      form.classList.add('active');
+      // re-trigger animation
+      form.style.animation = 'none';
+      form.offsetHeight;
+      form.style.animation = '';
+    }
+
+    if (new URLSearchParams(location.search).get('mode') === 'signup') switchTab('signup');
+
+    // ── Password toggle ──
+    function setupPassToggle(inputId, btnId) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      btn.addEventListener('click', () => {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        btn.innerHTML = show
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      });
+    }
+    setupPassToggle('signin-pass', 'toggle-signin-pass');
+    setupPassToggle('signup-pass', 'toggle-signup-pass');
+
+    // ── Message helper ──
+    function showMsg(id, type, text) {
+      const el = document.getElementById(id);
+      el.className = 'auth-msg ' + type;
+      el.textContent = (type === 'error' ? '⚠ ' : '✓ ') + text;
+      el.style.display = 'flex';
+    }
+
+    function encodeProfilePassword(value) {
+      // Keep existing local profiles compatible and support Unicode input.
+      return /^[\x00-\xff]*$/.test(value) ? btoa(value) : 'utf8:' + btoa(Array.from(new TextEncoder().encode(value), byte => String.fromCharCode(byte)).join(''));
+    }
+
+    // ── Sign In ──
+    document.getElementById('signin-btn').addEventListener('click', function() {
+      const email = document.getElementById('signin-email').value.trim();
+      const pass = document.getElementById('signin-pass').value;
+      document.getElementById('signin-msg').style.display = 'none';
+
+      if (!email || !pass) { showMsg('signin-msg', 'error', 'Please fill in all fields.'); return; }
+
+      this.classList.add('loading');
+      setTimeout(() => {
+        this.classList.remove('loading');
+        const users = JSON.parse(localStorage.getItem('cf-users') || '[]');
+        const user = users.find(u => u.email === email && u.password === encodeProfilePassword(pass));
+        if (user) {
+          localStorage.setItem('cf-session', JSON.stringify({ name: user.name, email: user.email }));
+          showMsg('signin-msg', 'success', 'Signed in! Redirecting…');
+          setTimeout(() => window.location.href = 'index.html', 1200);
+        } else {
+          showMsg('signin-msg', 'error', "Invalid email or password. New here? Create an account!");
+        }
+      }, 1000);
+    });
+
+    // ── Sign Up ──
+    document.getElementById('signup-btn').addEventListener('click', function() {
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const pass = document.getElementById('signup-pass').value;
+      document.getElementById('signup-msg').style.display = 'none';
+
+      if (!name || !email || !pass) { showMsg('signup-msg', 'error', 'Please fill in all fields.'); return; }
+      if (pass.length < 8) { showMsg('signup-msg', 'error', 'Password must be at least 8 characters.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMsg('signup-msg', 'error', 'Please enter a valid email address.'); return; }
+
+      this.classList.add('loading');
+      setTimeout(() => {
+        this.classList.remove('loading');
+        const users = JSON.parse(localStorage.getItem('cf-users') || '[]');
+        if (users.find(u => u.email === email)) { showMsg('signup-msg', 'error', 'An account with this email already exists.'); return; }
+        users.push({ name, email, password: encodeProfilePassword(pass) });
+        localStorage.setItem('cf-users', JSON.stringify(users));
+        localStorage.setItem('cf-session', JSON.stringify({ name, email }));
+        showMsg('signup-msg', 'success', 'Welcome, ' + name.split(' ')[0] + '! Redirecting…');
+        setTimeout(() => window.location.href = 'index.html', 1300);
+      }, 1000);
+    });
+
+    // ── Social auth (demo) ──
+    function handleSocialAuth(provider) {
+      const name = 'Demo User';
+      const email = 'demo@carbonfootfree.com';
+      localStorage.setItem('cf-session', JSON.stringify({ name, email }));
+      window.location.href = 'index.html';
+    }
+
+    ['google-signin','google-signup'].forEach(id => document.getElementById(id).addEventListener('click', () => handleSocialAuth('Google')));
+    ['github-signin','github-signup'].forEach(id => document.getElementById(id).addEventListener('click', () => handleSocialAuth('GitHub')));
+
+    // ── Enter key ──
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+      const activeForm = document.querySelector('.auth-form.active');
+      if (activeForm?.id === 'form-signin') document.getElementById('signin-btn').click();
+      else if (activeForm?.id === 'form-signup') document.getElementById('signup-btn').click();
+    });
+  </script>
+</body>
+</html>

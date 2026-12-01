@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Carbon globe · TRACE</title>
+  <link rel="icon" href="trace.svg">
+  <link rel="stylesheet" href="globe/globe.css">
+  <script defer src="globe/d3.min.js"></script>
+  <script defer src="globe/atlas.js"></script>
+  <script defer src="globe/globe.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="index.html"><img src="trace.svg" alt="">TRACE</a><span>Carbon globe</span><a class="back" href="index.html">Back to overview</a></header>
+  <main>
+    <section class="stage" aria-label="Interactive satellite globe">
+      <canvas id="earth" tabindex="0" aria-label="Carbon globe. Drag to rotate and scroll to zoom. Use arrow keys to rotate, plus and minus to zoom, or choose a country from the list."></canvas>
+      <div class="scene-label"><i></i> Satellite view</div>
+      <div class="controls"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+      <p class="hint">Drag to rotate · Hover or tap a country</p>
+    </section>
+    <aside>
+      <div class="eyebrow">TRACE / Country atlas</div>
+      <h1>Carbon globe<span>.</span></h1>
+      <p class="intro">Explore the CO₂ released within each country’s borders.</p>
+      <label for="boundary">Boundary view</label>
+      <select id="boundary"><option value="india">India official map view</option><option value="natural">Natural Earth view</option></select>
+      <label for="country">Find a country or territory</label>
+      <select id="country"><option value="">Choose a place</option></select>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow" id="year">Annual emissions</div>
+        <h2 id="name">Explore the Earth</h2>
+        <div id="measures" hidden><div class="metric"><span>Territorial CO₂</span><strong id="total"></strong></div><div class="metric"><span>CO₂ per person</span><strong id="person"></strong></div></div>
+        <p id="status">Point to a country or choose one above to see its carbon data.</p>
+      </div>
+      <details><summary>Data and map sources</summary><p>Annual fossil-fuel and industrial CO₂ excludes land-use change. International aviation and shipping are excluded from country totals. Personal TRACE estimates use a different scope and unit (CO₂e).</p><p><a href="https://github.com/owid/co2-data">Global Carbon Project via Our World in Data</a> · <a href="https://www.naturalearthdata.com/">Natural Earth boundaries</a> · <a href="https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg">Earth texture distributed with three.js</a></p></details>
+      <p class="map-credit">India official outline © <a href="https://surveyofindia.gov.in/pages/outline-maps-of-india">Survey of India</a>, generalized for globe display. The publisher permits educational and website use and restricts commercial use. <a href="https://www.surveyofindia.gov.in/documents/ibd-vectorformat.pdf">Source terms</a>.</p>
+    </aside>
+  </main>
+</body></html>

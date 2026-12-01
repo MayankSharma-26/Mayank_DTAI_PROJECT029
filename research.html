@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research library · TRACE</title>
+  <meta name="description" content="Explore personal carbon estimates, lifestyle scenarios, and practical climate actions with TRACE.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="eco-effects.js" defer></script>
+  <script src="data/researchData.js"></script>
+  <style>
+    /* ── Charts Dashboard ── */
+    .charts-dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .chart-card-full {
+      grid-column: 1 / -1;
+    }
+
+    .chart-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--clay);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-title::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--clay);
+      flex: none;
+    }
+
+    /* Horizontal bar chart */
+    .hbar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hbar-label {
+      width: 120px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-family: 'IBM Plex Mono', monospace;
+      flex: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hbar-track {
+      flex: 1;
+      height: 28px;
+      background: var(--paper-2);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hbar-fill {
+      height: 100%;
+      border-radius: 6px;
+      width: 0%;
+      transition: width 1.2s cubic-bezier(.4, 0, .2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .hbar-count {
+      width: 36px;
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      flex: none;
+    }
+
+    /* Radar chart */
+    .radar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .radar-wrap svg text {
+      font-family: 'IBM Plex Mono', monospace;
+      fill: var(--ink-soft);
+    }
+
+    /* Timeline chart */
+    .timeline-chart {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 180px;
+      padding-top: 10px;
+    }
+
+    .timeline-bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .timeline-bar {
+      width: 100%;
+      max-width: 40px;
+      border-radius: 4px 4px 0 0;
+      transition: height 1s cubic-bezier(.4, 0, .2, 1);
+      min-height: 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .timeline-bar:hover {
+      filter: brightness(1.15);
+    }
+
+    .timeline-bar-label {
+      font-size: 10px;
+      color: var(--ink-soft);
+      font-family: 'IBM Plex Mono', monospace;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .timeline-bar-count {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      text-align: center;
+    }
+
+    /* Severity/Impact gauge */
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .gauge-item {
+      text-align: center;
+      padding: 16px 8px;
+      border-radius: var(--radius);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      transition: transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+
+    .gauge-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .gauge-ring-wrap {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 10px;
+    }
+
+    .gauge-ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .gauge-ring-wrap svg circle {
+      fill: none;
+      stroke-width: 5;
+    }
+
+    .gauge-ring-bg {
+      stroke: var(--line);
+    }
+
+    .gauge-ring-fg {
+      transition: stroke-dasharray 1.2s ease-out;
+    }
+
+    .gauge-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .gauge-label {
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-family: 'IBM Plex Mono', monospace;
+      line-height: 1.3;
+    }
+
+    /* Stacked comparison strip */
+    .stacked-strip {
+      display: flex;
+      height: 32px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .stacked-segment {
+      transition: width 1s cubic-bezier(.4, 0, .2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      cursor: default;
+      position: relative;
+    }
+
+    .stacked-segment:hover {
+      filter: brightness(1.15);
+    }
+
+    .strip-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .strip-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .strip-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+
+    @media (max-width: 860px) {
+      .charts-dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .hbar-label {
+        width: 80px;
+        font-size: 10px;
+      }
+
+      .gauge-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+<link rel="icon" href="trace.svg"><link rel="stylesheet" href="trace.css"></head>
+
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site"><div class="wrap nav"><a href="index.html" class="brand" aria-label="TRACE home"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><nav class="navlinks" id="navMenu" aria-label="Main navigation"><a href="index.html" >Overview</a><a href="calculator.html" >Calculator</a><a href="impact-dashboard.html" >My impact</a><a href="research.html" class="active" aria-current="page">Research</a><a href="actions.html" >Actions</a></nav><div class="nav-tools"><button class="theme-control" id="modeToggle" aria-label="Change color theme"><span id="modeDot">☾</span></button><a class="account-link" id="accountLink" href="auth.html">Sign in</a><button class="mobile-toggle" id="mobileToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Navigation menu">☰</button></div></div></header>
+
+  <!-- ═══ Research Impact ═══ -->
+  <section class="research-bg" id="research-impact">
+    <div class="wrap">
+      <div class="section-head reveal chapter-head"><svg class="chapter-art" aria-hidden="true" viewBox="0 0 96 96"><use href="#art-trees"/></svg>
+        <div class="eyebrow">Research library</div>
+        <h1 class="section-title" style="font-size: clamp(32px, 5vw, 44px);">The climate field guide</h1>
+        <p>Explore the project’s research collection by sector, publication year, and topic.</p>
+      </div>
+
+      <!-- ═══ Multi-Chart Dashboard ═══ -->
+      <div class="charts-dashboard reveal">
+
+        <!-- 1. Pie Chart (existing) -->
+        <div class="chart-card">
+          <div class="chart-title">Distribution by sector</div>
+          <div class="ri-dash pie-view" style="margin-bottom:0; box-shadow:none; border:none; padding:0;">
+            <div class="ri-pie-container">
+              <svg class="ri-pie" viewBox="0 0 32 32" id="ri-pie-svg"></svg>
+              <div class="ri-pie-center">
+                <span class="num" id="stat-total">0</span>
+                <span class="label">Total</span>
+              </div>
+            </div>
+            <div class="ri-legend" id="ri-legend"></div>
+          </div>
+        </div>
+
+        <!-- 2. Horizontal Bar Chart (comparison) -->
+        <div class="chart-card">
+          <div class="chart-title">Studies per sector — who's researched most?</div>
+          <div id="hbar-chart"></div>
+        </div>
+
+        <!-- 3. Stacked percentage strip -->
+        <div class="chart-card chart-card-full">
+          <div class="chart-title">Proportional sector breakdown</div>
+          <div class="stacked-strip" id="stacked-strip"></div>
+          <div class="strip-legend" id="strip-legend"></div>
+        </div>
+
+        <!-- 4. Impact severity gauges -->
+        <div class="chart-card chart-card-full">
+          <div class="chart-title">Publication-year coverage by sector</div>
+          <div class="gauge-grid" id="gauge-grid"></div>
+        </div>
+
+        <!-- 5. Timeline bar chart (studies by year) -->
+        <div class="chart-card chart-card-full">
+          <div class="chart-title">Research timeline — publications by year</div>
+          <div class="timeline-chart" id="timeline-chart"></div>
+        </div>
+      </div>
+
+      <!-- ═══ Filters & Search ═══ -->
+      <div class="ri-controls">
+        <div class="ri-filters" id="ri-filters">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="Environment">Environment</button>
+          <button class="pill" data-filter="Agriculture">Agriculture</button>
+          <button class="pill" data-filter="Health">Health</button>
+          <button class="pill" data-filter="Social Science">Social Science</button>
+          <button class="pill" data-filter="Animal Science">Animal Science</button>
+        </div>
+        <input type="text" class="ri-search" id="ri-search" aria-label="Search research topics" placeholder="Search research topics...">
+      </div>
+
+      <div class="flowchart-container" id="flowchart-canvas"></div>
+    </div>
+  </section>
+
+  <!-- ═══ Panel ═══ -->
+  <div class="ri-overlay" id="ri-overlay"></div>
+  <div class="ri-panel" id="ri-panel" role="dialog" aria-modal="true" aria-label="Research details">
+    <div class="ri-panel-header">
+      <h3 class="ri-panel-title">Research Deep Dive</h3>
+      <button class="close-panel" id="ri-close" aria-label="Close research details">&times;</button>
+    </div>
+    <div class="ri-panel-body" id="ri-panel-body"></div>
+    <div class="ri-panel-footer">
+      <a href="#" target="_blank" class="btn btn-primary" id="ri-source-link"
+        style="width:100%; justify-content:center;">Read on PLOS ONE →</a>
+    </div>
+  </div>
+
+  <!-- ═══ CTA Banner ═══ -->
+  <section style="padding-bottom: 100px;">
+    <div class="wrap">
+      <div class="cta-banner reveal">
+        <h2>Estimate your footprint</h2>
+        <p>Use your home, travel, and food habits to estimate your annual footprint.</p>
+        <a href="calculator.html" class="btn btn-primary">Calculate footprint →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer><div class="wrap footer-row"><div><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg>TRACE</a><p>Every choice leaves an impact.</p></div><nav class="footer-links"><a href="calculator.html">Calculator</a><a href="impact-dashboard.html">My impact</a><a href="methodology.html">Methodology</a><a href="research.html">Research</a></nav></div></footer>
+
+  <script>
+    // ── Dark mode ──
+    
+
+    // ── Shared colors ──
+    const catColors = {
+      'Environment': '#3A7D44',
+      'Health': '#5BA66B',
+      'Agriculture': '#8BC34A',
+      'Social Science': '#D4A843',
+      'Animal Science': '#7CB342'
+    };
+
+    
+
+    // ── Research Flowchart + Charts ──
+    const canvas = document.getElementById('flowchart-canvas');
+    const panel = document.getElementById('ri-panel');
+    const overlay = document.getElementById('ri-overlay');
+    const panelBody = document.getElementById('ri-panel-body');
+    const sourceLink = document.getElementById('ri-source-link');
+    const searchInput = document.getElementById('ri-search');
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function renderAll() {
+      canvas.innerHTML = '';
+      let counts = {};
+      let yearCounts = {};
+      let totalCount = 0;
+
+      if (typeof researchData !== 'undefined') {
+        researchData.forEach(item => {
+          totalCount++;
+          counts[item.category] = (counts[item.category] || 0) + 1;
+          yearCounts[item.year] = yearCounts[item.year] || {};
+          yearCounts[item.year][item.category] = (yearCounts[item.year][item.category] || 0) + 1;
+
+          const matchFilter = currentFilter === 'all' || item.category === currentFilter;
+          const matchSearch = item.title.toLowerCase().includes(currentSearch) || item.problem.toLowerCase().includes(currentSearch);
+          if (!matchFilter || !matchSearch) return;
+
+          const node = document.createElement('button');
+          node.className = 'fc-node';
+          node.innerHTML = `
+            <div class="fc-cat">${item.category} &middot; ${item.year}</div>
+            <h3 class="fc-title">${item.title}</h3>
+            <div class="fc-problem">${item.problem}</div>
+          `;
+          node.addEventListener('click', () => openPanel(item));
+          canvas.appendChild(node);
+        });
+      }
+
+      if (!canvas.children.length) canvas.textContent = 'No studies match your search.';
+      const sortedCats = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const maxCount = Math.max(...sortedCats.map(c => c[1]));
+
+      // ── 1. Pie Chart ──
+      if (currentSearch === '') {
+        animateValue("stat-total", 0, totalCount, 1000);
+
+        const pieSvg = document.getElementById('ri-pie-svg');
+        const legendContainer = document.getElementById('ri-legend');
+        if (pieSvg && legendContainer) {
+          pieSvg.innerHTML = '';
+          legendContainer.innerHTML = '';
+          let cumulativePercent = 0;
+
+          sortedCats.forEach(([cat, count]) => {
+            const percent = (count / totalCount) * 100;
+            const color = catColors[cat] || '#666';
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('r', '15.915494309189533');
+            circle.setAttribute('cx', '16');
+            circle.setAttribute('cy', '16');
+            circle.setAttribute('stroke', color);
+            circle.setAttribute('stroke-dasharray', '0 100');
+            circle.setAttribute('stroke-dashoffset', -cumulativePercent);
+            pieSvg.appendChild(circle);
+            setTimeout(() => { circle.setAttribute('stroke-dasharray', `${percent} 100`); }, 80);
+
+            const legItem = document.createElement('div');
+            legItem.className = 'ri-legend-item';
+            legItem.innerHTML = `
+              <div class="ri-legend-label">
+                <div class="ri-legend-dot" style="background:${color}"></div>
+                ${cat}
+              </div>
+              <div class="ri-legend-val">${count} <span style="font-size:12px; color:var(--ink-soft); font-weight:normal;">(${Math.round(percent)}%)</span></div>
+            `;
+            legendContainer.appendChild(legItem);
+            cumulativePercent += percent;
+          });
+        }
+
+        // ── 2. Horizontal Bar Chart ──
+        const hbarChart = document.getElementById('hbar-chart');
+        if (hbarChart) {
+          hbarChart.innerHTML = '';
+          sortedCats.forEach(([cat, count]) => {
+            const pct = Math.round((count / maxCount) * 100);
+            const color = catColors[cat] || '#666';
+            const row = document.createElement('div');
+            row.className = 'hbar-row';
+            row.innerHTML = `
+              <div class="hbar-label">${cat}</div>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="background:${color}; width:0%;">${count}</div>
+              </div>
+              <div class="hbar-count">${count}</div>
+            `;
+            hbarChart.appendChild(row);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                row.querySelector('.hbar-fill').style.width = pct + '%';
+              });
+            });
+          });
+        }
+
+        // ── 3. Stacked Percentage Strip ──
+        const strip = document.getElementById('stacked-strip');
+        const stripLegend = document.getElementById('strip-legend');
+        if (strip && stripLegend) {
+          strip.innerHTML = '';
+          stripLegend.innerHTML = '';
+          sortedCats.forEach(([cat, count]) => {
+            const pct = (count / totalCount) * 100;
+            const color = catColors[cat] || '#666';
+            const seg = document.createElement('div');
+            seg.className = 'stacked-segment';
+            seg.style.background = color;
+            seg.style.width = '0%';
+            seg.title = `${cat}: ${count} studies (${Math.round(pct)}%)`;
+            if (pct > 12) seg.textContent = Math.round(pct) + '%';
+            strip.appendChild(seg);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => { seg.style.width = pct + '%'; });
+            });
+
+            const legItem = document.createElement('div');
+            legItem.className = 'strip-legend-item';
+            legItem.innerHTML = `<div class="strip-legend-dot" style="background:${color}"></div>${cat}`;
+            stripLegend.appendChild(legItem);
+          });
+        }
+
+        // ── 4. Impact Severity Gauges ──
+        const gaugeGrid = document.getElementById('gauge-grid');
+        if (gaugeGrid) {
+          gaugeGrid.innerHTML = '';
+          const circumference = 2 * Math.PI * 28;
+
+          sortedCats.forEach(([cat]) => {
+            const years = Object.values(yearCounts);
+            const score = Math.round(100 * years.filter(counts => counts[cat]).length / years.length);
+            const color = catColors[cat] || '#666';
+            const dashLen = (score / 100) * circumference;
+
+            const item = document.createElement('div');
+            item.className = 'gauge-item';
+            item.innerHTML = `
+              <div class="gauge-ring-wrap">
+                <svg viewBox="0 0 64 64" width="70" height="70">
+                  <circle class="gauge-ring-bg" cx="32" cy="32" r="28" />
+                  <circle class="gauge-ring-fg" cx="32" cy="32" r="28"
+                    stroke="${color}"
+                    stroke-dasharray="0 ${circumference}"
+                    stroke-linecap="round" />
+                </svg>
+                <div class="gauge-ring-center">${score}%</div>
+              </div>
+              <div class="gauge-label">${cat}</div>
+            `;
+            gaugeGrid.appendChild(item);
+
+            setTimeout(() => {
+              item.querySelector('.gauge-ring-fg').setAttribute('stroke-dasharray', `${dashLen} ${circumference}`);
+            }, 100);
+          });
+        }
+
+        // ── 5. Timeline Bar Chart ──
+        const timelineChart = document.getElementById('timeline-chart');
+        if (timelineChart) {
+          timelineChart.innerHTML = '';
+          const years = Object.keys(yearCounts).sort();
+          const maxYearCount = Math.max(...years.map(y => {
+            return Object.values(yearCounts[y]).reduce((a, b) => a + b, 0);
+          }));
+
+          years.forEach(year => {
+            const yearTotal = Object.values(yearCounts[year]).reduce((a, b) => a + b, 0);
+            const heightPct = (yearTotal / maxYearCount) * 140;
+
+            const group = document.createElement('div');
+            group.className = 'timeline-bar-group';
+
+            // Stacked bars per category in each year
+            const barContainer = document.createElement('div');
+            barContainer.style.cssText = 'display:flex; flex-direction:column-reverse; width:100%; max-width:40px;';
+
+            Object.entries(yearCounts[year]).forEach(([cat, count]) => {
+              const segHeight = (count / yearTotal) * heightPct;
+              const bar = document.createElement('div');
+              bar.className = 'timeline-bar';
+              bar.style.background = catColors[cat] || '#666';
+              bar.style.height = '0px';
+              bar.title = `${cat}: ${count} in ${year}`;
+              barContainer.appendChild(bar);
+
+              setTimeout(() => { bar.style.height = segHeight + 'px'; }, 150);
+            });
+
+            const countLabel = document.createElement('div');
+            countLabel.className = 'timeline-bar-count';
+            countLabel.textContent = yearTotal;
+
+            const yearLabel = document.createElement('div');
+            yearLabel.className = 'timeline-bar-label';
+            yearLabel.textContent = year;
+
+            group.appendChild(countLabel);
+            group.appendChild(barContainer);
+            group.appendChild(yearLabel);
+            timelineChart.appendChild(group);
+          });
+        }
+      }
+    }
+
+    let panelTrigger;
+    function openPanel(item) {
+      panelTrigger = document.activeElement;
+      panelBody.innerHTML = `
+        <div class="ri-flow-step">
+          <div class="ri-flow-label">Research Domain</div>
+          <div class="ri-flow-val">${item.domain}</div>
+        </div>
+        <div class="ri-flow-step">
+          <div class="ri-flow-label">The Problem</div>
+          <div class="ri-flow-val">${item.problem}</div>
+        </div>
+        <div class="ri-kpi">
+          <div class="ri-kpi-num">${item.metric}</div>
+          <div class="ri-kpi-lbl">${item.metricLabel}</div>
+        </div>
+        <div class="ri-flow-step">
+          <div class="ri-flow-label">Key Finding</div>
+          <div class="ri-flow-val">${item.finding}</div>
+        </div>
+        <div class="ri-flow-step">
+          <div class="ri-flow-label">Real-World Impact</div>
+          <div class="ri-flow-val">${item.impact}</div>
+        </div>
+        <div class="ri-flow-step">
+          <div class="ri-flow-label">Potential Application</div>
+          <div class="ri-flow-val">${item.application}</div>
+        </div>
+      `;
+      sourceLink.href = item.source;
+      panel.classList.add('open');
+      overlay.classList.add('open');
+      document.getElementById('ri-close').focus();
+    }
+
+    function closePanel() {
+      panel.classList.remove('open');
+      overlay.classList.remove('open');
+      panelTrigger?.focus();
+    }
+
+    document.getElementById('ri-close').addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closePanel();
+      if (event.key === 'Tab') { event.preventDefault(); (document.activeElement === sourceLink ? document.getElementById('ri-close') : sourceLink).focus(); }
+    });
+
+    document.querySelectorAll('#ri-filters .pill').forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        document.querySelectorAll('#ri-filters .pill').forEach(p => p.classList.remove('active'));
+        e.target.classList.add('active');
+        currentFilter = e.target.dataset.filter;
+        renderAll();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.toLowerCase();
+      renderAll();
+    });
+
+    function animateValue(id, start, end, duration) {
+      const obj = document.getElementById(id);
+      if (!obj) return;
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        obj.innerHTML = Math.floor(eased * (end - start) + start);
+        if (progress < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    // Initial render
+    if (typeof researchData !== 'undefined') {
+      renderAll();
+    }
+  </script>
+
+</body>
+
+</html>
