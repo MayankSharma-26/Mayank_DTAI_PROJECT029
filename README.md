@@ -96,19 +96,18 @@ The project aligns with the following United Nations Sustainable Development Goa
 
 | Team Member | Google Drive Link |
 |---|---|
-| Mayank Sharma | [Insert Drive Link Here] |
-| Ananya Sharma | [Insert Drive Link Here] |
-| Tanmay Daiya | [Insert Drive Link Here] |
-| Shashvi Agarwal | [Insert Drive Link Here] |
+| Mayank Sharma   | https://drive.google.com/drive/folders/1x8GzuGyReAHrfablZR8qC7KXkDC08CfJ
+| Ananya Sharma   | https://drive.google.com/drive/folders/1ZuSW9Z3Kqf7gUwHPcYu6_OReffIwMIbF
+| Tanmay Daiya    | https://drive.google.com/drive/folders/11ehTIN7XofqYc83E26RkU6aPTeR8mo6x
+| Shashvi Agarwal | https://drive.google.com/drive/folders/1zn3Y0OPeZ9WoSxqSbTJ7B64asfjBT2b9 
 
 The individual Google Drive folders contain project-related documentation, contributions and supporting materials.
 
 ## 🔗 Project Resources
 
-- **Live Website:** [Insert GitHub Pages Link Here]
-- **GitHub Repository:** [Insert Repository Link Here]
-- **Project Report:** [Insert Report Link Here]
-- **Project Presentation:** [Insert PPT Link Here]
+- **Live Website:** https://mayanksharma-26.github.io/Mayank_DTAI_PROJECT029/
+- **GitHub Repository:** https://github.com/MayankSharma-26/Mayank_DTAI_PROJECT029
+
 
 ## 🔮 Future Scope
 
